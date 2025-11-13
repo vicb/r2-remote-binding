@@ -13,6 +13,18 @@
 
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
-		return new Response('Hello World!');
+
+		const { pathname } = new URL(request.url);
+
+		if (pathname === '/put') {
+			try {
+				await env.R2.put('key', 'value');
+			} catch (e) {
+				console.error(e);
+			}
+			return new Response(`put`);
+		}
+
+		return new Response('/');
 	},
 } satisfies ExportedHandler<Env>;

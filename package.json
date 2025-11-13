@@ -2,6 +2,7 @@
 	"name": "r2-batch",
 	"version": "0.0.0",
 	"private": true,
+	"type": "module",
 	"scripts": {
 		"deploy": "wrangler deploy",
 		"dev": "wrangler dev",
@@ -14,5 +15,7 @@
 		"typescript": "^5.5.2",
 		"vitest": "~3.2.0",
 		"wrangler": "^4.47.0"
+	},
+	"dependencies": {
 	}
 }
